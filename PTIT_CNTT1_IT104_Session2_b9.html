@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    function getStudentSummary(student) {
+        const subjects = student.listMonhoc;
+        const scores = subjects.map(sub => sub.score);
+        
+        // Tính điểm trung bình và làm tròn 2 chữ số
+        const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2);
+
+        // Xếp loại học sinh
+        let classification = "";
+        if (avg >= 8.5) classification = "Học sinh giỏi";
+        else if (avg >= 7) classification = "Học sinh khá";
+        else if (avg >= 5) classification = "Học sinh trung bình";
+        else classification = "Học sinh yếu";
+
+        const bestSubject = subjects.reduce((max, curr) => curr.score > max.score ? curr : max);
+        const weakestSubject = subjects.reduce((min, curr) => curr.score < min.score ? curr : min);
+
+        console.log(`${student.name} is ${student.age} years old.`);
+        console.log(`Average score: ${avg} -> ${classification}`);
+        console.log(`Best subject: ${bestSubject.subject} (${bestSubject.score})`);
+        console.log(`Weakest subject: ${weakestSubject.subject} (${weakestSubject.score})`);
+    }   
+        const student = {
+            name: "Dev",
+            age: 20,
+            listMonhoc: [
+                { subject: "Math", score: 9 },
+                { subject: "English", score: 7.5 },
+                { subject: "Physics", score: 6 },
+                { subject: "Literature", score: 8.5 }
+            ]
+        };
+
+        getStudentSummary(student);
+
+   
+    </script>
+</body>
+</html> 

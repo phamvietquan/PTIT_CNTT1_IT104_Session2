@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let phoneBooks = [];
+        const addContact = (name,phone,email)=>{
+            const newId = phoneBooks.length+1;
+            const newContact = {
+                id: newId,
+                name: name,
+                phone: phone,
+                email: email
+            }
+            phoneBooks.push(newContact)
+        }
+        const displayContact = ()=>{
+            console.log(`danh ba hien tai: `);
+            for(let contact of phoneBooks){
+                console.log(`ID: ${contact.id}||Name: ${contact.name}||Phone: ${contact.phone}||Email: ${contact.email}`);
+            }
+        }
+        addContact("Vinh", "0123", "vinh@gmail.com")
+        addContact("Quan", "0456", "Quan@gmail.com")
+        addContact("Cat", "0789", "Cat@gmail.com")
+        displayContact();
+    </script>
+</body>
+</html>
